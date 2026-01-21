@@ -31,6 +31,17 @@ def respond_to_command(command):
     elif "exit" in command or "stop" in command:
         speak("goodbye!")
         return False
+    elif "date" in command:
+        today=datetime.now().strftime("%B %d, %Y")
+        speak(f"Todays date is {today}")
+    elif "what can you do? " in command:
+        speak("I can tell you about todays date, time and also have conversations with you.")
+    elif "Recommend me some activities and inspiratonal movies" in command:
+        speak("If you are looking for some creative activities then you can try painting, creative writing, gardening, drawing, baking, cooking, DIY projects, hiking, skiing or photography or designing clothes. As for inspirational movies, i recommend taare zameen par, 3 idiots, janan, 12 fail, the pursuit of happyness, freedom writers, the blind side, slumdog millionaire, a beautiful mind and the theory of everything.")
+    elif "thank you" in command:
+        speak("You are welcome!")
+    elif "what new foods should I try?" in command:
+        speak("You should try sushi, ramen, tacos, falafel, kimchi, paella, pho, bibimbap, shakshuka,ceviche, biryani, nihari, pulao, moussaka, goulash, and baklava.")
     else:
         speak("I am not sure how to help with that.")
     return True
